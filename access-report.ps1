@@ -15,6 +15,6 @@ $memberships | ForEach-Object {
  	GroupOrRole = $_.AdditionalProperties["displayName"]
 	DisplayName = $user.DisplayName
     }
-} | Export-Csv -Path "$PSScriptRoot\access-report-$(Get-Date -Format 'yyyy-MM-dd').csv"
+} | Export-Csv -Path "$PSScriptRoot\$userID-access-report-$(Get-Date -Format 'yyyy-MM-dd').csv"
 
 
