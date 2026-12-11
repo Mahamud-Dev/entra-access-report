@@ -4,7 +4,7 @@ A PowerShell script that reports a user's group and role memberships in Microsof
 
 ## What it does
 
-Given a user's UPN and a tenant, the script connects to Microsoft Graph, looks up the user and lists every group and directory role they belong to. Each membership becomes one row in the report.
+Given a user's UPN and a tenant, the script connects to Microsoft Graph, looks up the user and lists every group and directory role they belong to. Each membership becomes one row in the report, labelled with its type and object ID.
 
 ## Requirements
 
@@ -22,10 +22,15 @@ Both parameters are required. If either is left out, PowerShell prompts for it b
 
 ## Output
 
-A file named `access-report-YYYY-MM-DD.csv`, saved in the same folder as the script, with these columns:
+A file named `<UPN>-access-report-YYYY-MM-DD.csv`, saved in the same folder as the script. Each user gets their own file, so running the report for several users on the same day doesn't overwrite earlier reports.
 
-| UPN | GroupOrRole | DisplayName |
-|---|---|---|
+| Column | Description |
+|---|---|
+| UPN | The user's sign-in name |
+| GroupOrRole | Display name of the group or role |
+| Type | `group` or `directoryRole` |
+| ID | Object ID of the group or role, which stays the same even if it's renamed |
+| DisplayName | The user's display name |
 
 Reports contain user data from the tenant, so CSV files are excluded from the repo by `.gitignore`.
 
@@ -39,7 +44,7 @@ Built as a personal learning project in a home lab tenant, to practise PowerShel
 
 ## Planned improvements
 
-- Separate groups from roles in the report
-- Include object IDs for each membership
 - Request Graph permission scopes explicitly
 - Include nested (transitive) group memberships
+- Retrieve all results for users with many memberships (paging)
+- Add the time to the filename, so the same user can be reported on more than once a day
