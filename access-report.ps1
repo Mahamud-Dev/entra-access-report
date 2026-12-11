@@ -13,8 +13,9 @@ $memberships | ForEach-Object {
     [PSCustomObject]@{
 	UPN = $user.UserPrincipalName
  	GroupOrRole = $_.AdditionalProperties["displayName"]
+    Type = $_.AdditionalProperties["@odata.type"] -replace "#Microsoft\.Graph\.", ""
+    ID = $_.Id
 	DisplayName = $user.DisplayName
     }
 } | Export-Csv -Path "$PSScriptRoot\$userID-access-report-$(Get-Date -Format 'yyyy-MM-dd').csv"
-
 
