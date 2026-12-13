@@ -6,7 +6,7 @@ param(
     [string]$TenantId
 )
 
-Connect-MgGraph -TenantId $TenantId -Scopes "User.EnableDisableAccount.All", "User.Read.All", "Group.Read.All" -NoWelcome
+Connect-MgGraph -TenantId $TenantId -Scopes "User.EnableDisableAccount.All","User.Read.All", "User.RevokeSessions.All" -NoWelcome
 
 $memberships = Get-MgUserMemberOf -UserId $UserId -ErrorAction Stop
 
@@ -20,6 +20,7 @@ $memberships | ForEach-Object {
 
 
 Update-MgUser -UserId $UserId -AccountEnabled:$false -ErrorAction Stop
+Revoke-MgUserSignInSession -UserId $UserId -Confirm:$false -ErrorAction Stop 
 
 
 
